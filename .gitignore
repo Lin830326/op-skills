@@ -1,0 +1,8 @@
+# 本機暫存與系統檔
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+
+# 打包產物（若想在 GitHub Release 附帶可維持忽略；若要直接讓非工程師從 repo 複製 dist/web-prompts/ 則可移除下一行）
+dist/claude-commands/

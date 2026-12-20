@@ -1,0 +1,28 @@
+name: Strengthen Existing Module / Add Stress Test（強化既有模組或補壓測題）
+description: Spot a missing practitioner term, Anti-Slop ban, or real failure edge case? Report it here.
+title: "[Module Fix] "
+labels: ["enhancement", "stress-test"]
+body:
+  - type: input
+    id: target_module
+    attributes:
+      label: Target Module Path（對應模組路徑）
+      placeholder: e.g., references/biz/ot-mfg.md or references/org/legal.md
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: Missing Term, Anti-Slop Rule, or Edge Case（缺漏的術語或踩坑情境）
+      placeholder: Describe what goes wrong when an AI lacks this rule.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested Addition (Optional / 建議補上條文)
+      placeholder: Paste suggested table row or stress-test bullet.
+    validations:
+      required: false

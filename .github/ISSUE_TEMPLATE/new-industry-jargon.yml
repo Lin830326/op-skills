@@ -1,0 +1,71 @@
+name: Submit Your Industry Jargon (No Git Needed / 貢獻或投稿你的行業黑話)
+description: Share real practitioner terms & rookie traps from your industry (English, 繁體中文, or 简体中文 all welcome).
+title: "[New Domain] "
+labels: ["new-domain", "community-jargon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing real-world craft from your industry!
+        **No corporate buzzwords**—we collect real **Domain Precision terms** and **verifiable stress tests** that stop AI from producing sloppy work.
+        Feel free to write in **English, 繁體中文, or 简体中文**; maintainers will standardize it into a 25-line English card and credit you.
+
+  - type: input
+    id: industry
+    attributes:
+      label: 1. Industry / Domain Name（行業或專業領域名稱）
+      placeholder: e.g., Construction MEP Supervision, Cold-Chain Logistics, Clinical Trial Ops, Tax Accounting
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 2. Closest Category（最接近的大類）
+      options:
+        - dev (Software, AI, Systems, Security, Games)
+        - data (Analytics, Lakehouse, ETL, SQL, BI)
+        - biz (Product, Finance, Ops, Manufacturing OT, ESG, Physical Engineering)
+        - growth (Copy, Video, E-Com, Brand, Art, B2B Sales, CS)
+        - org (Legal, HR, Training, Compliance)
+        - Let maintainers decide / Suggest new category
+    validations:
+      required: true
+
+  - type: textarea
+    id: mappings
+    attributes:
+      label: 3. Plain Language → Domain Terms → Anti-Slop Bans (at least 3 pairs / 至少填 3 組)
+      placeholder: |
+        [Example: Manufacturing OT]
+        - Plain language: Send machine data to the cloud without affecting production
+        - Domain terms: Purdue Model (IT/OT isolation), OPC UA Read-Only, Edge Store-and-Forward
+        - Anti-Slop ban: Never let cloud services write directly to live PLCs; never omit offline edge buffering
+
+        [Pair 1]
+        - Plain language:
+        - Domain terms:
+        - Anti-Slop ban:
+
+        [Pair 2]
+        - Plain language:
+        - Domain terms:
+        - Anti-Slop ban:
+
+        [Pair 3]
+        - Plain language:
+        - Domain terms:
+        - Anti-Slop ban:
+    validations:
+      required: true
+
+  - type: textarea
+    id: stress_tests
+    attributes:
+      label: 4. 2–3 Destructive Stress Tests / Acceptance Redlines（交卷前必跑的破壞性壓測）
+      placeholder: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+{
+  "name": "op-skills",
+  "displayName": "OP Skills Pack",
+  "version": "1.2.0",
+  "description": "1+5 Progressive Disclosure cross-industry AI skill pack: universal /op router plus 5 domain routers (dev, data, biz, growth, org) loading 28 vertical domain-precision jargon and destructive stress-test cards on demand.",
+  "suggestedPrompts": [
+    "Use /op-dev to redesign this pricing page UI and run destructive edge-case stress tests",
+    "Use /op-biz to architect a factory OT telemetry pipeline or ISO 14064 carbon inventory",
+    "Use /op to mix e-commerce conversion, copywriting, and commercial art direction from a plain-language brief"
+  ]
+}

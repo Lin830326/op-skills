@@ -1,0 +1,332 @@
+{
+  "generatedAt": "2026-12-20T11:23:36.945Z",
+  "totalCategories": 5,
+  "totalModules": 28,
+  "categories": [
+    {
+      "key": "dev",
+      "zh": "軟體、AI 與系統工程",
+      "en": "Software, AI & Systems Engineering",
+      "command": "/op-dev",
+      "moduleCount": 7,
+      "modules": [
+        {
+          "id": "ai",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "AI Agent & RAG Engineering Pack",
+          "path": "references/dev/ai.md",
+          "mappingCount": 4,
+          "samplePlain": "Stop hallucinating, cite sources",
+          "sampleJargon": "`Grounding & Citation Enforcement`, `Faithfulness vs. Answer Relevance`, `Abstention Policy (Refuse when unknown)`"
+        },
+        {
+          "id": "arch",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "Enterprise & Solutions Architecture (SA) Pack",
+          "path": "references/dev/arch.md",
+          "mappingCount": 4,
+          "samplePlain": "Draw the architecture clearly",
+          "sampleJargon": "`C4 Model (Context/Container/Component)`, `ADR (Architecture Decision Record)`, `Bounded Context`, `Data Lineage`"
+        },
+        {
+          "id": "code",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "Backend & Systems Engineering Pack",
+          "path": "references/dev/code.md",
+          "mappingCount": 4,
+          "samplePlain": "Keep it stable, never crash",
+          "sampleJargon": "`Idempotency`, `Circuit Breaker`, `Graceful Degradation`, `Exponential Backoff + Jitter`, `Timeout Budget`"
+        },
+        {
+          "id": "game",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "Game Design & Core Loop Engineering Pack",
+          "path": "references/dev/game.md",
+          "mappingCount": 4,
+          "samplePlain": "Keep screen clean and immersive",
+          "sampleJargon": "`Diegetic UI`, `Weenie (Visual Landmark)`, `Environmental Storytelling`, `Leading Lines`"
+        },
+        {
+          "id": "infra",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "Infrastructure, DevOps & SRE Pack",
+          "path": "references/dev/infra.md",
+          "mappingCount": 4,
+          "samplePlain": "Deploy safely and roll back fast",
+          "sampleJargon": "`Immutable Infrastructure`, `IaC (Terraform / Pulumi / GitOps)`, `Blue-Green / Canary`, `Automated Rollback`, `Zero-Downtime Migration`"
+        },
+        {
+          "id": "sec",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "Security Engineering & Threat Modeling Pack",
+          "path": "references/dev/sec.md",
+          "mappingCount": 3,
+          "samplePlain": "Find where we could get hacked",
+          "sampleJargon": "`STRIDE Threat Modeling`, `Attack Surface Reduction`, `Trust Boundary Mapping`"
+        },
+        {
+          "id": "ui",
+          "category": "dev",
+          "command": "/op-dev",
+          "title": "Frontend, Visual Craft & UI/UX Engineering Pack",
+          "path": "references/dev/ui.md",
+          "mappingCount": 4,
+          "samplePlain": "Stop looking AI-generated, feel designed",
+          "sampleJargon": "`World-Tinted Neutral Ramp`, `Quiet Chrome`, `One Bright Hero Moment`, `Template Swap Test`, `Nested Radius Math`"
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "zh": "數據工程、資料湖與 BI",
+      "en": "Data Engineering, Lakehouse & BI",
+      "command": "/op-data",
+      "moduleCount": 5,
+      "modules": [
+        {
+          "id": "bi",
+          "category": "data",
+          "command": "/op-data",
+          "title": "Operational BI Dashboards & Data Marts Pack",
+          "path": "references/data/bi.md",
+          "mappingCount": 3,
+          "samplePlain": "Let executives spot issues instantly",
+          "sampleJargon": "`5-Second Rule`, `KPI Hierarchy (North Star → Drivers → Detail)`, `Pre-Attentive Attributes`, `Drill-Down Path`, `Target / YoY / MoM`"
+        },
+        {
+          "id": "data-analysis",
+          "category": "data",
+          "command": "/op-data",
+          "title": "Data Analysis & Business Insights Pack",
+          "path": "references/data/data-analysis.md",
+          "mappingCount": 3,
+          "samplePlain": "Find what actually caused the change",
+          "sampleJargon": "`Cohort Analysis`, `Multi-Dimensional Segmentation`, `Funnel Drop-Off`, `Driver Tree`"
+        },
+        {
+          "id": "db",
+          "category": "data",
+          "command": "/op-data",
+          "title": "Database Design & SQL Performance Tuning Pack",
+          "path": "references/data/db.md",
+          "mappingCount": 4,
+          "samplePlain": "Queries are slow and spiking CPU",
+          "sampleJargon": "`EXPLAIN ANALYZE Execution Plan`, `Composite Index (ESR: Equality-Sort-Range)`, `Covering Index`, `Sargable Query`"
+        },
+        {
+          "id": "etl",
+          "category": "data",
+          "command": "/op-data",
+          "title": "Data Engineering & ETL/ELT Pipeline Pack",
+          "path": "references/data/etl.md",
+          "mappingCount": 4,
+          "samplePlain": "Sync fast without hurting source DB",
+          "sampleJargon": "`CDC (Change Data Capture / Debezium)`, `Incremental Load + Watermark`, `Read Replica Offloading`, `Micro-Batch vs. Streaming`"
+        },
+        {
+          "id": "lake",
+          "category": "data",
+          "command": "/op-data",
+          "title": "Data Lake & Lakehouse Architecture Pack",
+          "path": "references/data/lake.md",
+          "mappingCount": 4,
+          "samplePlain": "Store everything without making a swamp",
+          "sampleJargon": "`Medallion Architecture (Bronze / Silver / Gold)`, `Open Table Format (Apache Iceberg / Delta Lake)`, `Unified Catalog (Polaris / Unity)`"
+        }
+      ]
+    },
+    {
+      "key": "biz",
+      "zh": "產品、簡報、財務與實體營運",
+      "en": "Product, Finance, OT & ESG Operations",
+      "command": "/op-biz",
+      "moduleCount": 6,
+      "modules": [
+        {
+          "id": "esg",
+          "category": "biz",
+          "command": "/op-biz",
+          "title": "ESG, Carbon Accounting & Sustainability Disclosure Pack",
+          "path": "references/biz/esg.md",
+          "mappingCount": 3,
+          "samplePlain": "Calculate emissions for third-party audit",
+          "sampleJargon": "`ISO 14064-1 (Org GHG)`, `GHG Protocol (Scope 1/2/3)`, `ISO 14067 (Product Carbon Footprint)`, `Operational vs. Financial Control`, `Activity Data × Emission Factor × GWP`"
+        },
+        {
+          "id": "fin",
+          "category": "biz",
+          "command": "/op-biz",
+          "title": "Financial Modeling & Valuation Review Pack",
+          "path": "references/biz/fin.md",
+          "mappingCount": 3,
+          "samplePlain": "Check if this business actually makes money",
+          "sampleJargon": "`Unit Economics`, `Contribution Margin`, `LTV / CAC`, `CAC Payback Period`"
+        },
+        {
+          "id": "ops",
+          "category": "biz",
+          "command": "/op-biz",
+          "title": "Operations Redesign & SOP Optimization Pack",
+          "path": "references/biz/ops.md",
+          "mappingCount": 3,
+          "samplePlain": "Speed up throughput, stop bottlenecks",
+          "sampleJargon": "`Theory of Constraints`, `Value Stream Mapping`, `Cycle Time vs. Lead Time`, `WIP Limit`"
+        },
+        {
+          "id": "ot-mfg",
+          "category": "biz",
+          "command": "/op-biz",
+          "title": "Manufacturing OT, Yield & Smart Factory Pack",
+          "path": "references/biz/ot-mfg.md",
+          "mappingCount": 3,
+          "samplePlain": "Stabilize the line and boost yield",
+          "sampleJargon": "`OEE (Availability × Performance × Quality)`, `SPC (Cp/Cpk)`, `FDC (Fault Detection & Classification)`, `8D / Fishbone RCA`, `Six Sigma (DMAIC)`"
+        },
+        {
+          "id": "pm",
+          "category": "biz",
+          "command": "/op-biz",
+          "title": "Product Management & PRD Specification Pack",
+          "path": "references/biz/pm.md",
+          "mappingCount": 4,
+          "samplePlain": "Build something users actually stick with",
+          "sampleJargon": "`JTBD (Jobs to be Done)`, `Time-to-Value (TTV)`, `Aha Moment`, `Hook Model`, `Activation Funnel`"
+        },
+        {
+          "id": "ppt",
+          "category": "biz",
+          "command": "/op-biz",
+          "title": "Executive Decks & High-Stakes Proposals Pack",
+          "path": "references/biz/ppt.md",
+          "mappingCount": 3,
+          "samplePlain": "Make executives grasp the logic fast",
+          "sampleJargon": "`Pyramid Principle`, `SCQA Opening`, `Action Title (Conclusion-First)`, `MECE`, `So What Test`"
+        }
+      ]
+    },
+    {
+      "key": "growth",
+      "zh": "增長、內容、視覺與商務",
+      "en": "Growth, Content, Visuals & Sales",
+      "command": "/op-growth",
+      "moduleCount": 7,
+      "modules": [
+        {
+          "id": "art",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "Art Direction, Visual Composition & Image Prompts Pack",
+          "path": "references/growth/art.md",
+          "mappingCount": 3,
+          "samplePlain": "Make it look cinematic and high-craft",
+          "sampleJargon": "`1–10 Value Structure`, `Focal Point & Visual Weight`, `Chiaroscuro / Rim Lighting / Volumetric Light`, `60-30-10 Color Harmony`, `Atmospheric Perspective`"
+        },
+        {
+          "id": "brand",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "Brand Positioning & PR Crisis Management Pack",
+          "path": "references/growth/brand.md",
+          "mappingCount": 3,
+          "samplePlain": "Stand out and be memorable",
+          "sampleJargon": "`Category Design`, `Brand Positioning Statement`, `Onlyness Claim`, `Named Enemy / Old Way`"
+        },
+        {
+          "id": "copy",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "Conversion Copywriting & Landing Pages Pack",
+          "path": "references/growth/copy.md",
+          "mappingCount": 3,
+          "samplePlain": "Grab attention immediately",
+          "sampleJargon": "`Pattern Interrupt`, `Open Loop`, `PAS (Problem-Agitate-Solve)`, `Concrete Specificity`"
+        },
+        {
+          "id": "cs",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "Customer Success & Escalation De-Escalation Pack",
+          "path": "references/growth/cs.md",
+          "mappingCount": 3,
+          "samplePlain": "Calm down an angry customer first",
+          "sampleJargon": "`LEAP / HEARD De-Escalation`, `Emotional Validation + Extreme Ownership`, `Single Point of Accountability`"
+        },
+        {
+          "id": "ecom",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "E-Commerce Merchandising & PDP Conversion Pack",
+          "path": "references/growth/ecom.md",
+          "mappingCount": 3,
+          "samplePlain": "Get shoppers to click the listing",
+          "sampleJargon": "`Thumbnail CTR`, `Shelf Visual Differentiation`, `First-Fold Promise`"
+        },
+        {
+          "id": "sales",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "B2B Enterprise Sales & Negotiation Pack",
+          "path": "references/growth/sales.md",
+          "mappingCount": 3,
+          "samplePlain": "Know if this deal is actually real",
+          "sampleJargon": "`MEDDPICC`, `Economic Buyer`, `Internal Champion`, `Decision Criteria & Paper Process`"
+        },
+        {
+          "id": "video",
+          "category": "growth",
+          "command": "/op-growth",
+          "title": "Short-Form Video & Retention Scripting Pack",
+          "path": "references/growth/video.md",
+          "mappingCount": 3,
+          "samplePlain": "Stop viewers from scrolling past",
+          "sampleJargon": "`3-Second Visual + Audio Hook`, `Curiosity Gap`, `In Medias Res (Start at Peak Action)`"
+        }
+      ]
+    },
+    {
+      "key": "org",
+      "zh": "法務、人資與企業內訓",
+      "en": "Legal, HR & Enterprise Enablement",
+      "command": "/op-org",
+      "moduleCount": 3,
+      "modules": [
+        {
+          "id": "edu",
+          "category": "org",
+          "command": "/op-org",
+          "title": "Instructional Design & Corporate Training Pack",
+          "path": "references/org/edu.md",
+          "mappingCount": 3,
+          "samplePlain": "Make sure learners can actually apply it",
+          "sampleJargon": "`Backward Design`, `Bloom's Taxonomy (Recall → Apply/Create)`, `Transfer of Learning`"
+        },
+        {
+          "id": "hr",
+          "category": "org",
+          "command": "/op-org",
+          "title": "Recruiting, Hiring Scorecards & Performance Pack",
+          "path": "references/org/hr.md",
+          "mappingCount": 3,
+          "samplePlain": "Hire accurately, avoid false positives",
+          "sampleJargon": "`Outcome-Based Hiring Scorecard`, `STAR Behavioral Probing`, `Bar Raiser`, `Work Sample Test`"
+        },
+        {
+          "id": "legal",
+          "category": "org",
+          "command": "/op-org",
+          "title": "Legal Contract Review & Redline Pack",
+          "path": "references/org/legal.md",
+          "mappingCount": 4,
+          "samplePlain": "Don't get wiped out by liability",
+          "sampleJargon": "`Limitation of Liability`, `Consequential Damages Waiver`, `Indemnification Cap`"
+        }
+      ]
+    }
+  ]
+}

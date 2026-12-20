@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OP Skills — Unslopped Full-Bleed Marketing Showcase</title>
+    <meta
+      name="description"
+      content="Full-viewport half-face comparison showing raw AI marketing templates vs. crafted brand pages built with OP Skills /op-dev."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section
+        class="stage-viewport"
+        id="stage-viewport"
+        style="--pos: 48%"
+        aria-label="Full-bleed half-face Before vs. After comparison"
+      >
+        <span class="corner-mark left" id="mark-before">Without skill</span>
+        <span class="corner-mark right" id="mark-after">With /op-dev + /op-growth</span>
+
+        <div class="stage-layer layer-after" id="layer-after" data-audit-content="after-page"></div>
+        <div class="stage-layer layer-before" id="layer-before"></div>
+
+        <div class="split-line" aria-hidden="true">
+          <div class="split-handle">⇄</div>
+        </div>
+
+        <input
+          type="range"
+          class="split-range"
+          id="split-range"
+          min="0"
+          max="100"
+          value="48"
+          aria-label="Drag half-face divider between raw AI template and crafted page"
+        />
+      </section>
+    </main>
+
+    <!-- 極簡美術館展品名牌懸浮控制 Dock -->
+    <div class="dock-wrap">
+      <div class="dock" role="toolbar" aria-label="Showcase controls">
+        <div class="dock-group" id="brand-tabs" role="group" aria-label="Brand landing pages"></div>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <div class="dock-group" role="group" aria-label="Comparison view mode">
+          <button type="button" class="dock-btn" data-mode="before" aria-pressed="false">Before</button>
+          <button type="button" class="dock-btn" data-mode="split" aria-pressed="true">Half-face</button>
+          <button type="button" class="dock-btn" data-mode="after" aria-pressed="false">After</button>
+          <button type="button" class="dock-btn" id="play-wipe-btn" aria-pressed="false">Play</button>
+        </div>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <div class="dock-group" role="group" aria-label="Language">
+          <button type="button" class="dock-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="dock-btn" data-lang="zh-TW" aria-pressed="false">繁</button>
+          <button type="button" class="dock-btn" data-lang="zh-CN" aria-pressed="false">简</button>
+        </div>
+
+        <button type="button" class="dock-btn subtle" id="inspect-btn">Prompt</button>
+      </div>
+    </div>
+
+    <!-- 靜音 Prompt 檢視彈窗 -->
+    <div
+      class="modal-backdrop"
+      id="prompt-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-sheet">
+        <div class="modal-top">
+          <h2 id="modal-title">Same plain-language prompt, two completely different worlds</h2>
+          <button type="button" class="dock-btn subtle" id="modal-close-btn">Close</button>
+        </div>
+        <p class="modal-label" id="modal-prompt-label">Input given to both sides</p>
+        <p class="modal-quote" id="modal-prompt-text"></p>
+        <p class="modal-label" id="modal-dir-label">Direction &amp; /op-dev triggers applied</p>
+        <ul class="modal-list" id="modal-dir-list"></ul>
+        <p class="modal-credit" id="modal-credit"></p>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "op-skills",
+  "version": "1.1.0",
+  "description": "1+5 Progressive Disclosure cross-domain AI skill pack: translate plain language into domain-precision jargon, Anti-Slop guardrails, 3-way racing, and destructive stress tests.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "homepage": "https://lin830326.github.io/op-skills/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lin830326/op-skills.git"
+  },
+  "scripts": {
+    "build": "node scripts/build-dist.mjs",
+    "lint": "node scripts/lint-references.mjs",
+    "preview": "node scripts/serve-docs.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-skills",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "domain-jargon",
+    "anti-slop",
+    "prompt-engineering"
+  ]
+}

@@ -1,0 +1,866 @@
+/* ==========================================================================
+   OP Skills — Full-Viewport Editorial Before vs. After Showcase
+   設計紀律：100vh 沉浸式畫布 / Quiet Chrome / 4px Spacing Scale /
+   Tinted Neutral Ramps / Weights 400-500 / Nested Radius / 單一主視覺大片
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #0c0d10;
+  color: #ededed;
+  font-family: "Instrument Sans", "Noto Sans TC", "PingFang TC", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #e5863a;
+  outline-offset: 2px;
+}
+
+/* ---------- 全螢幕 100vh 半臉舞台（零外部雜訊） ---------- */
+.stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.layer-after {
+  z-index: 1;
+}
+
+/* 左半臉 Before 透過 clip-path 精準從中線裁開 */
+.layer-before {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+}
+
+/* 低調如攝影底片標記般的 Before / After 指示（絕不搶畫面） */
+.corner-mark {
+  position: absolute;
+  top: 76px;
+  z-index: 10;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.corner-mark.left {
+  left: 32px;
+  background: rgba(18, 18, 22, 0.72);
+  color: #f3f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.corner-mark.right {
+  right: 32px;
+  background: rgba(18, 18, 22, 0.72);
+  color: #f3f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 極細 1px 半臉分割線 ＋ 克制圓形拉桿 */
+.split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  z-index: 12;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.split-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(16, 17, 20, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.split-range {
+  position: absolute;
+  inset: 0 0 84px 0;
+  z-index: 15;
+  width: 100%;
+  height: calc(100% - 84px);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+/* ---------- 底部極簡美術館懸浮控制 Dock（安靜、不搶戲） ---------- */
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(15, 16, 19, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+}
+
+.dock-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 4px;
+}
+
+.dock-btn {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a1a4ad;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock-btn:hover {
+  color: #f4f4f6;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dock-btn:active {
+  transform: scale(0.98);
+}
+
+.dock-btn[aria-pressed="true"] {
+  background: #f2f2f3;
+  color: #111215;
+}
+
+.dock-btn.subtle {
+  color: #d4d6dc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   AFTER：三個真正「去 AI 味、有品牌靈魂」的 100vh 滿版精品行銷頁
+   ========================================================================== */
+
+.craft-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.craft-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+
+.craft-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.craft-shell {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 48px 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Quiet Chrome 頂部導覽列（無背景條、無多餘框線、精準 64px 高） */
+.craft-nav {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.craft-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.serif-mark {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.craft-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.craft-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.craft-quiet-link {
+  opacity: 0.72;
+}
+
+.craft-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 左側留白構圖區（文字安靜地呼吸在圖片左側平靜負空間上） */
+.craft-hero-grid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.craft-copy {
+  max-width: min(520px, 50%);
+  padding-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .craft-copy {
+    max-width: 100%;
+  }
+}
+
+.craft-h1 {
+  margin: 0 0 20px;
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.craft-sub {
+  margin: 0 0 32px;
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 1.56;
+  font-weight: 400;
+}
+
+.craft-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.craft-btn-primary,
+.craft-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 底部安靜的規格／產地細線條（純 tabular-nums，零藥丸、零框卡片） */
+.craft-foot-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+
+.strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.strip-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.strip-v {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 01｜Kiri Tea（暖紙自然光攝影風） --- */
+.craft-kiri {
+  background: #f4efe6;
+  color: #1f1a15;
+}
+
+.kiri-wash {
+  background: linear-gradient(90deg, rgba(244, 239, 230, 0.88) 0%, rgba(244, 239, 230, 0.62) 44%, rgba(244, 239, 230, 0) 68%);
+}
+
+.craft-kiri .craft-nav-links {
+  color: #5b5248;
+}
+
+.kiri-cta,
+.kiri-btn-p {
+  background: #1f1a15;
+  color: #f8f5ef;
+}
+
+.kiri-btn-s {
+  background: rgba(31, 26, 21, 0.04);
+  color: #1f1a15;
+  border: 1px solid rgba(31, 26, 21, 0.14);
+}
+
+.kiri-h1 {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  color: #1f1a15;
+}
+
+.kiri-sub {
+  color: #564d43;
+}
+
+.kiri-strip {
+  border-top: 1px solid rgba(31, 26, 21, 0.1);
+  color: #1f1a15;
+}
+
+/* --- 02｜Kanso Studio（單色鈷藍建築銅版畫風） --- */
+.craft-kanso {
+  background: #eef1f5;
+  color: #1842b8;
+}
+
+.kanso-wash {
+  background: linear-gradient(90deg, rgba(238, 241, 245, 0.92) 0%, rgba(238, 241, 245, 0.68) 42%, rgba(238, 241, 245, 0) 66%);
+}
+
+.kanso-mark {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  font-size: 22px;
+  color: #1842b8;
+}
+
+.kanso-links,
+.kanso-quiet {
+  color: #2c52b5;
+}
+
+.kanso-cta,
+.kanso-btn-p {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+.kanso-btn-s {
+  background: transparent;
+  color: #1842b8;
+  border: 1px solid rgba(29, 78, 216, 0.35);
+  border-radius: 999px;
+}
+
+.kanso-h1 {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  color: #1842b8;
+}
+
+.kanso-sub {
+  color: #36528f;
+}
+
+.kanso-strip {
+  border-top: 1px solid rgba(29, 78, 216, 0.16);
+  color: #1842b8;
+}
+
+/* --- 03｜Monolith（深黑精密光學棚拍風） --- */
+.craft-monolith {
+  background: #0c0d10;
+  color: #ededed;
+}
+
+.mono-wash {
+  background: linear-gradient(90deg, rgba(12, 13, 16, 0.92) 0%, rgba(12, 13, 16, 0.56) 44%, rgba(12, 13, 16, 0) 66%);
+}
+
+.mono-links,
+.mono-quiet {
+  color: #9e9fa8;
+}
+
+.mono-cta,
+.mono-btn-p {
+  background: #ededed;
+  color: #0c0d10;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.mono-btn-s {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ededed;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mono-h1 {
+  font-family: "Instrument Sans", "Noto Sans TC", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #f3f3f4;
+}
+
+.mono-sub {
+  color: #a0a3ad;
+}
+
+.mono-strip {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  color: #ededed;
+}
+
+.live-amber {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5863a;
+}
+
+/* ==========================================================================
+   BEFORE：故意精準還原「沒有用 Skill 時 AI 預設吐出的典型紫藍模板」
+   ========================================================================== */
+
+.slop-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 48px 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.slop-tea {
+  background: linear-gradient(135deg, #2e1065 0%, #7e22ce 48%, #db2777 100%);
+}
+
+.slop-arch {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #06b6d4 100%);
+}
+
+.slop-saas {
+  background: linear-gradient(135deg, #090418 0%, #3b0764 46%, #1e3a8a 100%);
+}
+
+.slop-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.slop-blob.b1 { width: 380px; height: 380px; background: #f472b6; top: -80px; right: 8%; }
+.slop-blob.b2 { width: 320px; height: 320px; background: #38bdf8; bottom: 40px; left: 5%; }
+.slop-blob.b3 { width: 420px; height: 420px; background: #a855f7; top: -60px; right: 10%; }
+.slop-blob.b4 { width: 340px; height: 340px; background: #06b6d4; bottom: 20px; left: 10%; }
+
+.slop-nav {
+  position: relative;
+  z-index: 2;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.slop-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.slop-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f472b6, #6366f1);
+  box-shadow: 0 0 16px rgba(244, 114, 182, 0.65);
+}
+
+.slop-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.slop-nav-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #ec4899);
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
+}
+
+.slop-hero-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.slop-eyebrow-pill {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 20px rgba(244, 114, 182, 0.45);
+}
+
+.slop-h1 {
+  margin: 0;
+  font-size: clamp(36px, 4.8vw, 58px);
+  line-height: 1.08;
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffffff 0%, #fde047 52%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slop-h1.arch-h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slop-h1.saas-h1 {
+  background: linear-gradient(90deg, #e879f9 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slop-sub {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.slop-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slop-btn-grad {
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #f472b6);
+  color: #2e1065;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.6);
+}
+
+.slop-btn-grad.arch-grad {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #0f172a;
+}
+
+.slop-btn-grad.saas-grad {
+  background: linear-gradient(90deg, #c084fc, #38bdf8);
+  color: #090418;
+}
+
+.slop-btn-glass {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slop-3cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.slop-card-box {
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.slop-card-box.glow-box {
+  border-color: rgba(192, 132, 252, 0.65);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.35);
+}
+
+.slop-card-box strong {
+  font-size: 15px;
+}
+
+.slop-card-box span {
+  opacity: 0.85;
+}
+
+/* ---------- 靜音 Prompt 檢視彈窗 ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 11, 14, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 580px;
+  background: #141519;
+  color: #ededed;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5);
+}
+
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-top h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.modal-label {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  color: #989ba5;
+}
+
+.modal-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #1c1d22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal-list {
+  margin: 0;
+  padding-left: 18px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #d2d4dc;
+}
+
+.modal-credit {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #858894;
+}
+
+/* ---------- 響應式（390px 手機版零橫向破版） ---------- */
+@media (max-width: 900px) {
+  .craft-shell,
+  .slop-page {
+    padding: 0 20px 104px;
+  }
+
+  .craft-nav-links,
+  .slop-links span:not(.slop-nav-btn) {
+    display: none;
+  }
+
+  .corner-mark {
+    top: 64px;
+    font-size: 10px;
+  }
+
+  .corner-mark.left {
+    left: 16px;
+  }
+
+  .corner-mark.right {
+    right: 16px;
+  }
+
+  .craft-h1 {
+    font-size: 36px;
+  }
+
+  .craft-sub {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .craft-foot-strip {
+    gap: 16px;
+  }
+
+  .slop-3cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .slop-card-box:nth-child(3) {
+    display: none;
+  }
+
+  .dock-sep {
+    display: none;
+  }
+}
