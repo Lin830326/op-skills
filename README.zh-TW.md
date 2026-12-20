@@ -1,3 +1,7 @@
+<p>
+  <img src="./assets/logo.svg" alt="OP Skills Logo" width="56" height="56" />
+</p>
+
 # OP Skills — 跨行業「大白話 → 內行黑話＋硬標準壓測」AI 技能包
 
 **[English](./README.md)** ｜ **繁體中文** ｜ **[简体中文](./README.zh-CN.md)** ｜ **[線上滿版半臉展示站](https://lin830326.github.io/op-skills/)** ｜ **[貢獻指南](./CONTRIBUTING.md)**

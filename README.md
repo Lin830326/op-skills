@@ -1,3 +1,7 @@
+<p>
+  <img src="./assets/logo.svg" alt="OP Skills Logo" width="56" height="56" />
+</p>
+
 # OP Skills — Cross-Industry "Plain Language → Domain Precision + Stress Test" Agent Skills
 
 **English** ｜ **[繁體中文](./README.zh-TW.md)** ｜ **[简体中文](./README.zh-CN.md)** ｜ **[Live Half-Face Showcase](https://lin830326.github.io/op-skills/)** ｜ **[Contribute Your Industry](./CONTRIBUTING.md)**

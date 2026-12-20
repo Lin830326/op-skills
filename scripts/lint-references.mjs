@@ -23,6 +23,7 @@ const ALLOWED_PLUGIN_KEYS = new Set([
   'name',
   'displayName',
   'version',
+  'logo',
   'description',
   'author',
   'license',
