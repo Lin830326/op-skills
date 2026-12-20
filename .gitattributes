@@ -1,0 +1,10 @@
+# 跨平台統一使用 LF 換行，避免 Windows / macOS 協作時出現換行差異
+* text=auto eol=lf
+
+# 讓 GitHub Linguist 將核心技能與 28 個行業黑話模組正確計為主要語言（Markdown）
+skills/**/*.md linguist-detectable=true
+references/**/*.md linguist-detectable=true
+
+# 將靜態展示頁與打包產物歸類為文件／自動生成檔，不蓋過核心技能的語言統計
+docs/** linguist-documentation
+dist/** linguist-generated=true
