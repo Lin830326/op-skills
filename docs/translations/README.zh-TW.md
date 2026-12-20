@@ -13,10 +13,10 @@
 
 <p align="center">
   <a href="#get-started-in-30-seconds"><b>30 秒上手</b></a> ·
-  <a href="#see-the-difference">滿版半臉展示</a> ·
+  <a href="#see-the-difference">半臉比較圖</a> ·
+  <a href="#cross-industry-mixing">跨行業黑話混搭</a> ·
   <a href="#progressive-disclosure-architecture">1+5 架構</a> ·
   <a href="#where-it-fits">定位與分工</a> ·
-  <a href="#repository-layout">目錄結構</a> ·
   <a href="#honest-limitations">誠實限制</a> ·
   <a href="#ecosystem">關聯生態</a>
 </p>
@@ -50,11 +50,17 @@
 
 ## 滿版半臉前後對照
 
-直接打開 **[線上滿版半臉對比展示站](https://lin830326.github.io/op-skills/)**（支援 **EN / 繁體中文 / 简体中文** 即時切換），拉動全螢幕 `⇄` 拉桿，對比同一句大白話在「沒用 Skill」與「掛上 `/op-dev + /op-growth`」下產出的 3 個滿版品牌行銷頁：
+同一句大白話需求，左半臉是裸跑 AI 產出的典型模板（`Without skill`），右半臉是 **`With /op-dev + /op-growth`**（前端設計工藝＋美術光影指導＋品牌語氣＋高轉換文案）的實際成品。點擊任一張圖即可前往 **[線上滿版半臉互動展示站](https://lin830326.github.io/op-skills/)** 親手拖拉（支援 EN / 繁體中文 / 简体中文）：
 
-- **01 · Kiri 霧山冷萃**：暖紙晨光靜物攝影大片、`Instrument Serif` 細緻襯線體與靜音留白 vs. 紫粉漸層發光茶飲 AI 模板。
-- **02 · Kanso 簡素建築**：單色鈷藍清水模建築銅版畫與克制瑞士網格 vs. 塞滿 Emoji 的醜建商模板。
-- **03 · Monolith OT**：深黑 CNC 陽極鋁與光學稜鏡棚拍、唯一暖琥珀光束與等寬儀器數據 vs. 紫青霓虹發光 SaaS 模板。
+<p align="center">
+  <a href="https://lin830326.github.io/op-skills/">
+    <img src="../assets/compare-kiri-tea.jpg" width="100%" alt="Kiri 霧山冷萃半臉比較圖：紫粉 AI 模板 vs. 暖紙晨光商業攝影大片">
+  </a>
+</p>
+
+| 02 · Kanso 簡素建築（`dev/ui` + `growth/art` + `brand`） | 03 · Monolith OT（`dev/ui` + `growth/art` + `biz/ot-mfg`） |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-kanso-arch.jpg" width="100%" alt="Kanso 簡素建築半臉比較圖：Emoji 醜建商模板 vs. 單色鈷藍建築銅版畫"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT 半臉比較圖：霓虹發光 SaaS 模板 vs. 深黑 CNC 光學稜鏡棚拍"></a> |
 
 | 使用者大白話 | 裸跑 AI 常見翻車（沒用 Skill） | 掛上 `/op` 自動喚醒的內行黑話＋壓測 |
 | --- | --- | --- |
@@ -64,6 +70,21 @@
 | 「把 ERP 跟電商訂單合起來做看板，數字別再打架」 | 每天全表倒進 MySQL → **回補重複計算、部門口徑打架** | 自動混搭 `etl` + `lake` + `bi`（`Medallion`、`CDC`、`語意層`）→ **重跑 3 次零誤差** |
 
 完整可複現文字實錄請見：[examples/01-ot-mfg-before-after.md](../../examples/01-ot-mfg-before-after.md)。
+
+---
+
+<a id="cross-industry-mixing"></a>
+
+## 跨行業黑話混搭：結合起來更出色（`1 + 1 > 3`）
+
+單一領域的 Skill 很快會撞到天花板，因為**真實世界的高價值任務幾乎都是跨領域複合題**。OP Skills 從底層設計就鼓勵一次同時掛載 **2–3 個不同行業的黑話模組**，讓各領域的內行標準與壓測清單疊加共振：
+
+| 跨行業混搭組合 | 自動同時掛載的模組 | 為什麼結合起來比單一技能強得多？ |
+| --- | --- | --- |
+| **`/op-dev` + `/op-growth`** | `dev/ui` + `growth/art` + `growth/copy` + `growth/brand` | 只懂前端 CSS 寫出來的頁面還是滿口空洞 AI 文案與廉價圖；結合美術構圖光影、品牌語氣與轉換文案，才能產出上面 3 張完全不像 AI 做的精品官網。 |
+| **`/op-dev` + `/op-biz`** | `dev/ui` + `dev/sec` + `biz/ot-mfg` | 避免做出「介面很帥、一上線卻直連打掛 PLC」的工廠戰情室——同時守住前端 60fps/對比度、API 權限，以及 `Purdue L3.5 DMZ` 與 `OEE/Cpk`。 |
+| **`/op-biz` + `/op-org`** | `biz/ppt` + `biz/fin` + `org/legal` | 寫大型預算或併購提案時，一次結合結論先行（`SCQA`）、6 折敏感度財務壓測，並預先堵死「視為驗收」與賠償無上限條款，同時過關 CEO、CFO 與法務。 |
+| **`/op-data` + `/op-biz`** | `data/etl` + `data/lake` + `biz/esg` | 把碳盤查從人工貼 Excel 升級為冪等 `Medallion` 資料管線＋完整 `ISO 14064-1` 原始憑證佐證鏈，第三方查證官一鍵追源零重複計算。 |
 
 ---
 

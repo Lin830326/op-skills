@@ -13,10 +13,10 @@
 
 <p align="center">
   <a href="#get-started-in-30-seconds"><b>Quickstart</b></a> ·
-  <a href="#see-the-difference">Live showcase</a> ·
+  <a href="#see-the-difference">Before / After</a> ·
+  <a href="#cross-industry-mixing">Cross-industry mixing</a> ·
   <a href="#progressive-disclosure-architecture">1+5 architecture</a> ·
   <a href="#where-it-fits">Where it fits</a> ·
-  <a href="#repository-layout">Layout</a> ·
   <a href="#honest-limitations">Limitations</a> ·
   <a href="#ecosystem">Ecosystem</a>
 </p>
@@ -50,11 +50,17 @@
 
 ## See the difference
 
-Open the **[Full-Viewport Half-Face Showcase](https://lin830326.github.io/op-skills/)** (supports **EN / 繁體中文 / 简体中文** toggle) to drag the `⇄` divider across three full-bleed brand marketing pages generated from identical plain-language prompts (`Without skill` vs. `With /op-dev + /op-growth`):
+Same plain-language prompt on both sides — left is raw LLM output (`Without skill`), right is **`With /op-dev + /op-growth`** (visual craft + art direction + brand voice + conversion copy). Click any image to drag the live half-face slider in **[the interactive showcase](https://lin830326.github.io/op-skills/)** (EN / 繁體中文 / 简体中文):
 
-- **01 · Kiri Tea** — Warm travertine editorial daylight photography, `Instrument Serif` weight-400 typography, quiet chrome vs. generic purple/pink AI tea template.
-- **02 · Kanso Studio** — Monochrome cobalt copperplate architectural engraving and restrained Swiss grid vs. cliché emoji construction template.
-- **03 · Monolith OT** — Nocturnal matte-black CNC optical hardware photography with a single warm amber beam and tabular OT specs vs. neon glowing SaaS template.
+<p align="center">
+  <a href="https://lin830326.github.io/op-skills/">
+    <img src="docs/assets/compare-kiri-tea.jpg" width="100%" alt="Kiri Tea half-face comparison: raw purple AI template vs. /op-dev + /op-growth editorial daylight photography">
+  </a>
+</p>
+
+| 02 · Kanso Studio (`dev/ui` + `growth/art` + `brand`) | 03 · Monolith OT (`dev/ui` + `growth/art` + `biz/ot-mfg`) |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-kanso-arch.jpg" width="100%" alt="Kanso Studio half-face comparison: emoji construction template vs. monochrome cobalt architectural engraving"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT half-face comparison: neon SaaS template vs. matte-black optical hardware photography"></a> |
 
 | Plain-language request | Typical raw LLM output (No Skill) | With `/op` (Domain Precision + Stress Test) |
 | --- | --- | --- |
@@ -64,6 +70,21 @@ Open the **[Full-Viewport Half-Face Showcase](https://lin830326.github.io/op-ski
 | *"Combine ERP and store orders into one dashboard so Sales and Finance stop arguing."* | Daily full-table dump into MySQL → **duplicate backfills & clashing KPIs** | Auto-mixes `etl` + `lake` + `bi` (`Medallion`, `CDC`, `Semantic Metric Layer`) → **3× idempotent rerun parity** |
 
 See [examples/01-ot-mfg-before-after.md](examples/01-ot-mfg-before-after.md) for a full raw-vs-`/op-biz` transcript you can reproduce directly in your own AI.
+
+---
+
+<a id="cross-industry-mixing"></a>
+
+## Cross-industry mixing: stronger together (`1 + 1 > 3`)
+
+Single-domain prompts hit a ceiling fast because **real-world work rarely stays inside one department**. OP Skills is explicitly designed so `/op` mixes **2–3 vertical jargon cards across different industries in a single pass** — combining their vocabularies and running *every* loaded module's stress tests together:
+
+| Cross-industry combo | Modules mixed automatically | Why combining beats running one skill alone |
+| --- | --- | --- |
+| **`/op-dev` + `/op-growth`** | `dev/ui` + `growth/art` + `growth/copy` + `growth/brand` | Frontend code alone still ships generic copy and stock visuals; mixing art direction, conversion copy, and UI craft produces the 3 editorial brand pages above in one workflow. |
+| **`/op-dev` + `/op-biz`** | `dev/ui` + `dev/sec` + `biz/ot-mfg` | Prevents building a sleek factory dashboard that secretly polls live PLCs over public HTTP — enforces WCAG AA UI **and** Purdue L3.5 DMZ isolation + `OEE`/`Cpk` simultaneously. |
+| **`/op-biz` + `/op-org`** | `biz/ppt` + `biz/fin` + `org/legal` | High-stakes budget or vendor proposals arrive conclusion-first (`SCQA`), stress-tested at 60% bear ROI, and pre-armored against `Deemed Acceptance` & liability-cap traps. |
+| **`/op-data` + `/op-biz`** | `data/etl` + `data/lake` + `biz/esg` | Turns carbon reporting from an unverified spreadsheet into an idempotent `Medallion` pipeline with full `ISO 14064-1` invoice/factor audit trails ready for 3rd-party assurance. |
 
 ---
 

@@ -13,10 +13,10 @@
 
 <p align="center">
   <a href="#get-started-in-30-seconds"><b>30 秒上手</b></a> ·
-  <a href="#see-the-difference">满版半脸展示</a> ·
+  <a href="#see-the-difference">半脸对比图</a> ·
+  <a href="#cross-industry-mixing">跨行业黑话混搭</a> ·
   <a href="#progressive-disclosure-architecture">1+5 架构</a> ·
   <a href="#where-it-fits">定位与分工</a> ·
-  <a href="#repository-layout">目录结构</a> ·
   <a href="#honest-limitations">诚实限制</a> ·
   <a href="#ecosystem">关联生态</a>
 </p>
@@ -50,11 +50,17 @@
 
 ## 满版半脸前后对照
 
-直接打开 **[在线满版半脸对比展示站](https://lin830326.github.io/op-skills/)**（支持 **EN / 繁體中文 / 简体中文** 实时切换），拖动全屏 `⇄` 拉杆，对比同一句大白话在「没用 Skill」与「挂上 `/op-dev + /op-growth`」下产出的 3 个满版品牌营销页：
+同一句大白话需求，左半脸是裸跑 AI 产出的典型模板（`Without skill`），右半脸是 **`With /op-dev + /op-growth`**（前端设计工艺＋美术光影指导＋品牌语气＋高转化文案）的实际成品。点击任一张图即可前往 **[在线满版半脸互动展示站](https://lin830326.github.io/op-skills/)** 亲手拖动（支持 EN / 繁體中文 / 简体中文）：
 
-- **01 · Kiri 雾山冷萃**：暖纸晨光静物摄影大片、`Instrument Serif` 细致衬线体与静音留白 vs. 紫粉渐变发光茶饮 AI 模板。
-- **02 · Kanso 简素建筑**：单色钴蓝清水模建筑铜版画与克制瑞士网格 vs. 塞满 Emoji 的丑建商模板。
-- **03 · Monolith OT**：深黑 CNC 阳极铝与光学棱镜棚拍、唯一暖琥珀光束与等宽仪器数据 vs. 紫青霓虹发光 SaaS 模板。
+<p align="center">
+  <a href="https://lin830326.github.io/op-skills/">
+    <img src="../assets/compare-kiri-tea.jpg" width="100%" alt="Kiri 雾山冷萃半脸对比图：紫粉 AI 模板 vs. 暖纸晨光商业摄影大片">
+  </a>
+</p>
+
+| 02 · Kanso 简素建筑（`dev/ui` + `growth/art` + `brand`） | 03 · Monolith OT（`dev/ui` + `growth/art` + `biz/ot-mfg`） |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-kanso-arch.jpg" width="100%" alt="Kanso 简素建筑半脸对比图：Emoji 丑建商模板 vs. 单色钴蓝建筑铜版画"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT 半脸对比图：霓虹发光 SaaS 模板 vs. 深黑 CNC 光学棱镜棚拍"></a> |
 
 | 用户大白话 | 裸跑 AI 常见翻车（没用 Skill） | 挂上 `/op` 自动唤醒的内行黑话＋压测 |
 | --- | --- | --- |
@@ -64,6 +70,21 @@
 | 「把 ERP 跟电商订单合起来做看板，数字别再打架」 | 每天全表倒进 MySQL → **回补重复计算、部门口径打架** | 自动混搭 `etl` + `lake` + `bi`（`Medallion`、`CDC`、`语义层`）→ **重跑 3 次零误差** |
 
 完整可复现文字实录请见：[examples/01-ot-mfg-before-after.md](../../examples/01-ot-mfg-before-after.md)。
+
+---
+
+<a id="cross-industry-mixing"></a>
+
+## 跨行业黑话混搭：结合起来更出色（`1 + 1 > 3`）
+
+单一领域的 Skill 很快会撞到天花板，因为**真实世界的高价值任务几乎都是跨领域复合题**。OP Skills 从底层设计就鼓励一次同时挂载 **2–3 个不同行业的黑话模块**，让各领域的内行标准与压测清单叠加共振：
+
+| 跨行业混搭组合 | 自动同时挂载的模块 | 为什么结合起来比单一技能强得多？ |
+| --- | --- | --- |
+| **`/op-dev` + `/op-growth`** | `dev/ui` + `growth/art` + `growth/copy` + `growth/brand` | 只懂前端 CSS 写出来的页面还是满口空洞 AI 文案与廉价图；结合美术构图光影、品牌语气与转化文案，才能产出上面 3 张完全不像 AI 做的精品官网。 |
+| **`/op-dev` + `/op-biz`** | `dev/ui` + `dev/sec` + `biz/ot-mfg` | 避免做出「界面很帅、一上线却直连打挂 PLC」的工厂战情室——同时守住前端 60fps/对比度、API 权限，以及 `Purdue L3.5 DMZ` 与 `OEE/Cpk`。 |
+| **`/op-biz` + `/op-org`** | `biz/ppt` + `biz/fin` + `org/legal` | 写大型预算或并购提案时，一次结合结论先行（`SCQA`）、6 折敏感度财务压测，并预先堵死「视为验收」与赔偿无上限条款，同时过关 CEO、CFO 与法务。 |
+| **`/op-data` + `/op-biz`** | `data/etl` + `data/lake` + `biz/esg` | 把碳盘查从人工贴 Excel 升级为幂等 `Medallion` 数据管线＋完整 `ISO 14064-1` 原始凭证佐证链，第三方查证官一键溯源零重复计算。 |
 
 ---
 
