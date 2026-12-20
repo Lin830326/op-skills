@@ -47,7 +47,13 @@ function loadState() {
     if (!raw) return;
     const saved = JSON.parse(raw);
     if (['en', 'zh-TW', 'zh-CN'].includes(saved.lang)) state.lang = saved.lang;
-    if (['kiri-tea', 'kanso-arch', 'monolith-optics'].includes(saved.pageId)) state.pageId = saved.pageId;
+    if (
+      ['kiri-tea', 'kanso-arch', 'monolith-optics', 'aegis-legal', 'verdant-esg', 'meridien-fin'].includes(
+        saved.pageId
+      )
+    ) {
+      state.pageId = saved.pageId;
+    }
     if (['before', 'split', 'after'].includes(saved.mode)) state.mode = saved.mode;
     if (typeof saved.pos === 'number') state.pos = saved.pos;
   } catch {
@@ -91,7 +97,7 @@ function renderAll() {
   document.title = ui.pageTitle;
 
   markBeforeEl.textContent = ui.beforePill;
-  markAfterEl.textContent = ui.afterPill;
+  markAfterEl.textContent = `${ui.afterPrefix} ${brand.skillCombo}`;
 
   beforeLayerEl.innerHTML = brand.beforeHTML;
   afterLayerEl.innerHTML = brand.afterHTML;

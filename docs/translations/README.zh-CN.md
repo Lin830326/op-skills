@@ -50,17 +50,19 @@
 
 ## 满版半脸前后对照
 
-同一句大白话需求，左半脸是裸跑 AI 产出的典型模板（`Without skill`），右半脸是 **`With /op-dev + /op-growth`**（前端设计工艺＋美术光影指导＋品牌语气＋高转化文案）的实际成品。点击任一张图即可前往 **[在线满版半脸互动展示站](https://lin830326.github.io/op-skills/)** 亲手拖动（支持 EN / 繁體中文 / 简体中文）：
+同一句大白话需求，左半脸是裸跑 AI 产出的典型模板（`Without skill`），右半脸是 **OP Skills 跨行业技能混搭** 产出的实际成品。点击任一张图即可前往 **[在线满版半脸互动展示站](https://lin830326.github.io/op-skills/)** 亲手拖动全部 6 个品牌网站（支持 EN / 繁體中文 / 简体中文）：
 
-<p align="center">
-  <a href="https://lin830326.github.io/op-skills/">
-    <img src="../assets/compare-kiri-tea.jpg" width="100%" alt="Kiri 雾山冷萃半脸对比图：紫粉 AI 模板 vs. 暖纸晨光商业摄影大片">
-  </a>
-</p>
-
-| 02 · Kanso 简素建筑（`dev/ui` + `growth/art` + `brand`） | 03 · Monolith OT（`dev/ui` + `growth/art` + `biz/ot-mfg`） |
+| 01 · Kiri 雾山茶（`/op-dev` + `/op-growth`） | 02 · Kanso 简素建筑（`/op-dev` + `/op-growth`） |
 | :---: | :---: |
-| <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-kanso-arch.jpg" width="100%" alt="Kanso 简素建筑半脸对比图：Emoji 丑建商模板 vs. 单色钴蓝建筑铜版画"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT 半脸对比图：霓虹发光 SaaS 模板 vs. 深黑 CNC 光学棱镜棚拍"></a> |
+| <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-kiri-tea.jpg" width="100%" alt="Kiri 雾山茶半脸对比图：紫粉 AI 模板 vs. 暖纸晨光摄影"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-kanso-arch.jpg" width="100%" alt="Kanso 简素建筑半脸对比图：Emoji 建商模板 vs. 单色钴蓝建筑铜版画"></a> |
+
+| 03 · Monolith OT（`/op-dev` + `/op-biz` + `/op-growth`） | 04 · Aegis 法务（`/op-dev` + `/op-org` + `/op-biz`） |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT 半脸对比图：霓虹 SaaS 模板 vs. 深黑 CNC 光学棱镜棚拍"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-aegis-legal.jpg" width="100%" alt="Aegis 法务半脸对比图：AI 律师模板 vs. 墨绿大理石与黄铜棉纸静物"></a> |
+
+| 05 · Verdant 碳盘查（`/op-dev` + `/op-data` + `/op-biz`） | 06 · Meridien 财务 BI（`/op-dev` + `/op-biz` + `/op-data`） |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-verdant-esg.jpg" width="100%" alt="Verdant ESG 半脸对比图：荧光漂绿模板 vs. 北欧玻璃罩蕨类标本"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="../assets/compare-meridien-fin.jpg" width="100%" alt="Meridien 财务 BI 半脸对比图：紫粉暴富模板 vs. 瑞士雾黑钛金财务静物"></a> |
 
 | 用户大白话 | 裸跑 AI 常见翻车（没用 Skill） | 挂上 `/op` 自动唤醒的内行黑话＋压测 |
 | --- | --- | --- |

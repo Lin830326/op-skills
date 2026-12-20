@@ -525,6 +525,133 @@ button {
   background: #e5863a;
 }
 
+/* --- 04｜Aegis Legal（象牙棉紙 × 墨綠大理石與黃銅法務風） --- */
+.craft-aegis {
+  background: #f6f3ec;
+  color: #143228;
+}
+
+.aegis-wash {
+  background: linear-gradient(90deg, rgba(246, 243, 236, 0.92) 0%, rgba(246, 243, 236, 0.66) 44%, rgba(246, 243, 236, 0) 68%);
+}
+
+.aegis-mark,
+.aegis-h1 {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  color: #143228;
+}
+
+.aegis-links,
+.aegis-quiet {
+  color: #3d564c;
+}
+
+.aegis-cta,
+.aegis-btn-p {
+  background: #143228;
+  color: #f6f3ec;
+}
+
+.aegis-btn-s {
+  background: rgba(20, 50, 40, 0.04);
+  color: #143228;
+  border: 1px solid rgba(20, 50, 40, 0.22);
+}
+
+.aegis-sub {
+  color: #3b5249;
+}
+
+.aegis-strip {
+  border-top: 1px solid rgba(20, 50, 40, 0.14);
+  color: #143228;
+}
+
+/* --- 05｜Verdant ESG（北歐淡霧白 × 玻璃實驗室苔蘚風） --- */
+.craft-verdant {
+  background: #f2f5f2;
+  color: #16241d;
+}
+
+.verdant-wash {
+  background: linear-gradient(90deg, rgba(242, 245, 242, 0.92) 0%, rgba(242, 245, 242, 0.66) 44%, rgba(242, 245, 242, 0) 68%);
+}
+
+.verdant-mark,
+.verdant-h1 {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  color: #16241d;
+}
+
+.verdant-links,
+.verdant-quiet {
+  color: #465a4f;
+}
+
+.verdant-cta,
+.verdant-btn-p {
+  background: #1e5c3e;
+  color: #f7faf8;
+}
+
+.verdant-btn-s {
+  background: rgba(30, 92, 62, 0.05);
+  color: #16241d;
+  border: 1px solid rgba(22, 36, 29, 0.18);
+}
+
+.verdant-sub {
+  color: #41544a;
+}
+
+.verdant-strip {
+  border-top: 1px solid rgba(22, 36, 29, 0.12);
+  color: #16241d;
+}
+
+/* --- 06｜Meridien Finance（暖炭玄武岩 × 瑞士拉絲銅財務風） --- */
+.craft-meridien {
+  background: #141312;
+  color: #f0ece4;
+}
+
+.meridien-wash {
+  background: linear-gradient(90deg, rgba(20, 19, 18, 0.92) 0%, rgba(20, 19, 18, 0.6) 44%, rgba(20, 19, 18, 0) 68%);
+}
+
+.meridien-mark,
+.meridien-h1 {
+  font-family: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  color: #f4f0e8;
+}
+
+.meridien-links,
+.meridien-quiet {
+  color: #a9a297;
+}
+
+.meridien-cta,
+.meridien-btn-p {
+  background: #f0ece4;
+  color: #141312;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.meridien-btn-s {
+  background: rgba(240, 236, 228, 0.06);
+  color: #f0ece4;
+  border: 1px solid rgba(201, 138, 75, 0.36);
+}
+
+.meridien-sub {
+  color: #b4ada1;
+}
+
+.meridien-strip {
+  border-top: 1px solid rgba(240, 236, 228, 0.11);
+  color: #f0ece4;
+}
+
 /* ==========================================================================
    BEFORE：故意精準還原「沒有用 Skill 時 AI 預設吐出的典型紫藍模板」
    ========================================================================== */
@@ -551,6 +678,30 @@ button {
 
 .slop-saas {
   background: linear-gradient(135deg, #090418 0%, #3b0764 46%, #1e3a8a 100%);
+}
+
+.slop-legal {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #6d28d9 100%);
+}
+
+.slop-esg {
+  background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #06b6d4 100%);
+}
+
+.slop-fin {
+  background: linear-gradient(135deg, #17082e 0%, #5b21b6 48%, #be185d 100%);
+}
+
+.slop-h1.esg-h1 {
+  background: linear-gradient(90deg, #fef08a 0%, #a7f3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slop-btn-grad.esg-grad {
+  background: linear-gradient(90deg, #bef264, #34d399);
+  color: #064e3b;
 }
 
 .slop-blob {

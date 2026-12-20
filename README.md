@@ -50,17 +50,19 @@
 
 ## See the difference
 
-Same plain-language prompt on both sides — left is raw LLM output (`Without skill`), right is **`With /op-dev + /op-growth`** (visual craft + art direction + brand voice + conversion copy). Click any image to drag the live half-face slider in **[the interactive showcase](https://lin830326.github.io/op-skills/)** (EN / 繁體中文 / 简体中文):
+Same plain-language prompt on both sides — left is raw LLM output (`Without skill`), right is **OP Skills cross-industry mixing**. Click any image to drag the live half-face slider across all 6 full-bleed sites in **[the interactive showcase](https://lin830326.github.io/op-skills/)** (EN / 繁體中文 / 简体中文):
 
-<p align="center">
-  <a href="https://lin830326.github.io/op-skills/">
-    <img src="docs/assets/compare-kiri-tea.jpg" width="100%" alt="Kiri Tea half-face comparison: raw purple AI template vs. /op-dev + /op-growth editorial daylight photography">
-  </a>
-</p>
-
-| 02 · Kanso Studio (`dev/ui` + `growth/art` + `brand`) | 03 · Monolith OT (`dev/ui` + `growth/art` + `biz/ot-mfg`) |
+| 01 · Kiri Tea (`/op-dev` + `/op-growth`) | 02 · Kanso Studio (`/op-dev` + `/op-growth`) |
 | :---: | :---: |
-| <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-kanso-arch.jpg" width="100%" alt="Kanso Studio half-face comparison: emoji construction template vs. monochrome cobalt architectural engraving"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT half-face comparison: neon SaaS template vs. matte-black optical hardware photography"></a> |
+| <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-kiri-tea.jpg" width="100%" alt="Kiri Tea half-face comparison: raw purple AI template vs. warm editorial daylight photography"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-kanso-arch.jpg" width="100%" alt="Kanso Studio half-face comparison: emoji construction template vs. monochrome cobalt architectural engraving"></a> |
+
+| 03 · Monolith OT (`/op-dev` + `/op-biz` + `/op-growth`) | 04 · Aegis Legal (`/op-dev` + `/op-org` + `/op-biz`) |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-monolith-ot.jpg" width="100%" alt="Monolith OT half-face comparison: neon SaaS template vs. matte-black CNC optical hardware photography"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-aegis-legal.jpg" width="100%" alt="Aegis Legal half-face comparison: generic AI lawyer template vs. forest-green marble and ivory bond editorial"></a> |
+
+| 05 · Verdant ESG (`/op-dev` + `/op-data` + `/op-biz`) | 06 · Meridien Finance (`/op-dev` + `/op-biz` + `/op-data`) |
+| :---: | :---: |
+| <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-verdant-esg.jpg" width="100%" alt="Verdant ESG half-face comparison: greenwashing neon template vs. Nordic glass botanical specimen editorial"></a> | <a href="https://lin830326.github.io/op-skills/"><img src="docs/assets/compare-meridien-fin.jpg" width="100%" alt="Meridien Finance half-face comparison: hypergrowth fintech AI template vs. Swiss matte titanium treasury studio"></a> |
 
 | Plain-language request | Typical raw LLM output (No Skill) | With `/op` (Domain Precision + Stress Test) |
 | --- | --- | --- |
