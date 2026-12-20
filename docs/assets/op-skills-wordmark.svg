@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 56" width="268" height="56" role="img" aria-labelledby="title">
+  <title id="title">OP Skills /op</title>
+  <style>
+    :root { --ink: #16181d; --accent: #c84b14; --tile: #111215; --tile-stroke: rgba(255,255,255,0.12); --muted: #686d78; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #f2f4f7; --accent: #e5863a; --tile: #1a1c21; --tile-stroke: rgba(255,255,255,0.16); --muted: #787d8a; }
+    }
+  </style>
+  <!-- OP Skills 官方極簡幾何標誌（與 assets/logo.svg 一致） -->
+  <g transform="translate(4, 4) scale(0.09375)">
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="var(--tile)" />
+    <rect x="20" y="20" width="472" height="472" rx="108" fill="none" stroke="var(--tile-stroke)" stroke-width="6" />
+    <g fill="var(--muted)">
+      <circle cx="118" cy="166" r="16" opacity="0.5" />
+      <circle cx="172" cy="166" r="16" opacity="0.7" />
+      <circle cx="118" cy="226" r="16" opacity="0.65" />
+      <circle cx="172" cy="226" r="16" opacity="0.9" />
+      <circle cx="118" cy="286" r="16" opacity="0.8" />
+      <circle cx="118" cy="346" r="16" opacity="0.45" />
+    </g>
+    <path d="M276 116 L202 396" stroke="#F3F3F4" stroke-width="36" stroke-linecap="round" />
+    <g fill="#F3F3F4">
+      <rect x="304" y="148" width="98" height="32" rx="16" />
+      <rect x="288" y="240" width="114" height="32" rx="16" />
+      <rect x="272" y="332" width="66" height="32" rx="16" />
+    </g>
+    <circle cx="384" cy="348" r="22" fill="var(--accent)" />
+  </g>
+  <!-- 乾淨字標（對齊 A-Lang Ω 字體比例） -->
+  <text x="64" y="38" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="-0.6" fill="var(--ink)">OP Skills <tspan fill="var(--accent)" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="22" font-weight="600">/op</tspan></text>
+</svg>

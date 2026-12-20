@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" width="960" height="210" role="img" aria-labelledby="wf-title">
+  <title id="wf-title">OP Skills 1+5 Progressive Disclosure Workflow</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --card: #ffffff;
+      --border: #dcd8cf;
+      --ink: #16181d;
+      --sub: #586069;
+      --accent: #c84b14;
+      --accent-soft: #fcece4;
+      --ok: #14643d;
+      --ok-soft: #e6f4ec;
+      --arrow: #8a929e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111317;
+        --card: #181b21;
+        --border: #2b303a;
+        --ink: #f1f4f8;
+        --sub: #9ea6b3;
+        --accent: #e5863a;
+        --accent-soft: #2e2016;
+        --ok: #5dd399;
+        --ok-soft: #132b20;
+        --arrow: #646c7a;
+      }
+    }
+    text { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; }
+  </style>
+
+  <rect x="1" y="1" width="958" height="208" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+
+  <!-- Step 1: Plain Language Input -->
+  <g transform="translate(22, 34)">
+    <rect width="166" height="142" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+    <text x="14" y="26" class="mono" font-size="11" font-weight="600" fill="var(--sub)">01 · INPUT</text>
+    <text x="14" y="52" font-size="15" font-weight="700" fill="var(--ink)">Plain Language</text>
+    <text x="14" y="76" font-size="12" fill="var(--sub)">EN / 繁體 / 简体 / any</text>
+    <text x="14" y="96" font-size="12" fill="var(--sub)">Zero jargon required</text>
+    <rect x="14" y="110" width="138" height="20" rx="4" fill="var(--accent-soft)" />
+    <text x="22" y="124" class="mono" font-size="10.5" font-weight="600" fill="var(--accent)">Language-Matched</text>
+  </g>
+
+  <path d="M194 105 L212 105" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" />
+  <polygon points="212,100 220,105 212,110" fill="var(--arrow)" />
+
+  <!-- Step 2: 1+5 Router -->
+  <g transform="translate(224, 34)">
+    <rect width="186" height="142" rx="10" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="14" y="26" class="mono" font-size="11" font-weight="600" fill="var(--accent)">02 · 1+5 ROUTER</text>
+    <text x="14" y="52" font-size="15" font-weight="700" fill="var(--ink)">/op · 5 Routers</text>
+    <text x="14" y="75" class="mono" font-size="11" fill="var(--sub)">/op-dev · /op-data</text>
+    <text x="14" y="93" class="mono" font-size="11" fill="var(--sub)">/op-biz · /op-growth</text>
+    <text x="14" y="111" class="mono" font-size="11" fill="var(--sub)">/op-org  (always 6)</text>
+    <text x="14" y="130" font-size="11" fill="var(--sub)">Zero menu bloat</text>
+  </g>
+
+  <path d="M416 105 L434 105" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" />
+  <polygon points="434,100 442,105 434,110" fill="var(--arrow)" />
+
+  <!-- Step 3: On-Demand Vertical Cards -->
+  <g transform="translate(446, 34)">
+    <rect width="218" height="142" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+    <text x="14" y="26" class="mono" font-size="11" font-weight="600" fill="var(--sub)">03 · REFERENCES (28)</text>
+    <text x="14" y="52" font-size="15" font-weight="700" fill="var(--ink)">Cross-Domain Mix</text>
+    <text x="14" y="76" font-size="12" fill="var(--sub)">Load 1–3 compact 25-line</text>
+    <text x="14" y="94" font-size="12" fill="var(--sub)">domain cards on demand</text>
+    <text x="14" y="116" class="mono" font-size="10.5" fill="var(--ink)">e.g. ui + ot-mfg · etl + bi</text>
+    <text x="14" y="131" font-size="11" fill="var(--sub)">Explicit 3-line translation</text>
+  </g>
+
+  <path d="M670 105 L688 105" stroke="var(--arrow)" stroke-width="2" stroke-linecap="round" />
+  <polygon points="688,100 696,105 688,110" fill="var(--arrow)" />
+
+  <!-- Step 4: Racing & Stress Test -->
+  <g transform="translate(700, 34)">
+    <rect width="238" height="142" rx="10" fill="var(--card)" stroke="var(--ok)" stroke-width="1.5" />
+    <text x="14" y="26" class="mono" font-size="11" font-weight="600" fill="var(--ok)">04 · VERIFIED OUTPUT</text>
+    <text x="14" y="52" font-size="15" font-weight="700" fill="var(--ink)">Race + Stress Test</text>
+    <text x="14" y="76" font-size="12" fill="var(--sub)">• A / B / C trade-off racing</text>
+    <text x="14" y="95" font-size="12" fill="var(--sub)">• Anti-Slop bans enforced</text>
+    <rect x="14" y="109" width="210" height="22" rx="4" fill="var(--ok-soft)" />
+    <text x="22" y="124" class="mono" font-size="10.5" font-weight="600" fill="var(--ok)">Patch defects before delivery</text>
+  </g>
+</svg>
